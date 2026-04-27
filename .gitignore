@@ -1,0 +1,21 @@
+# --- VibeSpec Template Gitignore ---
+
+# Logs and local databases
+*.log
+*.sqlite
+
+# Dependency folders (for when the user adds code)
+node_modules/
+bin/
+obj/
+vendor/
+
+# IDE configuration files (Avoid noise from other devs)
+.vscode/
+.idea/
+.vs/
+*.user
+*.suo
+
+# Agent-specific files (optional, in case the user wants their own rules)
+# .cursorrules  <-- I would NOT ignore it, so that the VibeSpec Skill persists.

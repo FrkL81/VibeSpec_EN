@@ -1,0 +1,31 @@
+# VibeSpec Compliance Record - Machine Readable
+# Useful for CI/CD validations, git hooks, or repository bots.
+
+vibespec_compliance:
+  version: "1.0"
+  date: "YYYY-MM-DD"
+  author: "@user"
+  pr_issue_id: "#123"
+  level: "Pro" # Accepted values: Lite, Pro
+  phase: "Code_Generation" # Values: Planning, Code_Generation, Implementation, Refactoring, Debugging, Deployment
+
+  # Checklist record (true = verified, false = failed/N/A)
+  checklist:
+    C1_readability: true
+    C2_correctness: true
+    C3_error_handling: true
+    C4_security: true
+    C5_dependencies: true
+    C6_no_hallucinations: true
+
+  # Record of documented deviations
+  deviations:
+    has_deviations: false
+    # If has_deviations is true, uncomment and fill:
+    # justification_file: "path/to/deviation.md"
+    # approved_by: "@tech_lead"
+
+# ---
+
+# YAML template. Last updated: 2026‑04‑24.
+# Created by Franklin A. Lara P. ([@FrkL81](https://github.com/FrkL81))
