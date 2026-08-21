@@ -11,6 +11,7 @@ Depending on your development environment, copy the content of `vibespec-lite.md
 - **Claude Code (CLI):** Save it in a `CLAUDE.md` file.
 - **GitHub Copilot:** Save it in `.github/copilot-instructions.md`.
 - **Modular systems (e.g., Antigravity):** Save it in your `.agent/skills/` folder.
+- **Hermes Agent:** use the native Skills in [`../hermes-skills/software-development/`](../hermes-skills/software-development/). Copy `vibespec-lite/` and `vibespec-pro/` into your profile (`~/.hermes/profiles/<profile>/skills/software-development/`) or load them with `skill_view`. Unlike the system prompts above, these skills read the master checklist from `../checklists/vibespec-check.md`, so they never drift when you update the standard.
 
 ---
 
@@ -36,6 +37,20 @@ ACTIVE EXCEPTIONS (APPROVED DEVIATIONS):
 ```
 
 By teaching the AI the approved deviations, you maintain architectural control without losing the speed of vibe coding.
+
+---
+
+## 🤖 Native Skills for Hermes Agent
+
+Besides the system prompts in this folder, there is a version as a
+[Hermes Skill](https://github.com/NousResearch/hermes-agent) in
+[`../hermes-skills/software-development/`](../hermes-skills/software-development/):
+[`vibespec-lite`](../hermes-skills/software-development/vibespec-lite/SKILL.md)
+(Lite level, C1‑C6 gate) and
+[`vibespec-pro`](../hermes-skills/software-development/vibespec-pro/SKILL.md)
+(Pro level, phase verification). Both follow the Hermes `SKILL.md` format
+(frontmatter + structured body) and are the recommended way to use VibeSpec
+with Hermes Agent.
 
 ---
 *Integration guide. Last updated: 2026‑04‑24.*
