@@ -13,12 +13,21 @@
 ## 🧭 What is VibeSpec?
 
 **VibeSpec** is the open standard for collaboration between humans and
-artificial intelligence systems in software development. Born in 2026,
-when programming no longer consists of writing code but of
-**directing intent**, and AI agents have become teammates.
+artificial intelligence systems. Born in 2026, when producing with AI no
+longer consists of writing the result by hand but of **directing intent**, and
+AI agents have become teammates.
+
+It was born in **software development** — it remains its flagship use case and
+the most mature within the standard — but its principles do not depend on code:
+they apply to any discipline where a person directs an AI agent and needs to
+retain control over the quality and security of the outcome (writing,
+translation, data analysis, legal documents, design, research, etc.). What
+changes across disciplines is not the method, but the concrete **verification
+gate** applied in each — see [Skills for Hermes Agent](#-skills-for-hermes-agent)
+below for the detail of this design.
 
 It defines **principles, roles, checklists, and metrics** that enable
-any team—regardless of size, experience level, or chosen tool—to:
+any team—regardless of size, discipline, experience level, or chosen tool—to:
 
 - Translate ideas into executable specifications (**Spec‑Driven Development**)
 - Maintain human control over quality and security
@@ -32,10 +41,15 @@ any team—regardless of size, experience level, or chosen tool—to:
 | Current Situation | With VibeSpec |
 | ----------------- | ------------- |
 | Each tool has its own vocabulary and workflow | **[Unified glossary](standard/glossary.md)** that maps common concepts across all platforms |
-| "Vibe coding" produces unreviewed code that reaches production | **Mandatory checklists** that prevent risks without stifling creativity |
-| The developer's role with AI is unclear | **New programmer role** as architect, auditor, and decision-maker |
-| Lack of traceability in AI decisions | **Complete traceability** from intent to deployment |
+| "Vibe coding" produces unreviewed deliverables that reach production | **Mandatory checklists** that prevent risks without stifling creativity |
+| The person's role facing AI is unclear | **New professional role** as architect, auditor, and decision-maker |
+| Lack of traceability in AI decisions | **Complete traceability** from intent to final outcome |
 | Steep and disorganized learning curve | **Lite → Pro adoption path** with maturity metrics |
+
+> The concrete checklist and metric examples in this table are developed today
+> for software development (the most mature use case of the standard); the
+> mechanism transfers equally to other disciplines as their own gates are
+> defined.
 
 ---
 
@@ -64,9 +78,8 @@ vibespec\
 │       ├── README.md
 │       ├── vibespec-lite\
 │       │   └── SKILL.md
-│       ├── vibespec-pro\
-│       │   └── SKILL.md
-│       └── checklists\
+│       └── vibespec-pro\
+│           └── SKILL.md
 ├── standard\
 │   ├── glossary.md
 │   ├── prompt-templates.md
@@ -86,7 +99,7 @@ vibespec\
    - If you work in an enterprise or high-criticality environment → [`standard/vibespec-pro.md`](standard/vibespec-pro.md)
 
 2. **Download the master checklist**
-   [`checklists/vibespec-check.md`](checklists/vibespec-check.md) and paste it into your next PR.
+   [`checklists/vibespec-check.md`](checklists/vibespec-check.md) and paste it into your next deliverable (PR, draft, report...).
 
 3. **Create your context file**
    Add an `AGENTS.md` or `.cursor/rules` with the instructions the AI must follow.
@@ -109,7 +122,10 @@ In addition to the system prompts for other IDEs, VibeSpec ships native
 | [`vibespec-pro`](hermes-skills/vibespec/vibespec-pro/SKILL.md) | Pro | Applies phase verification (P/R/F/D/DP) by reading the master checklist. |
 
 See [`hermes-skills/vibespec/README.md`](hermes-skills/vibespec/README.md) for
-the design (one skill parameterized by discipline, not one per field).
+the design (one skill parameterized by discipline, not one per field). Today
+both skills read the single checklist at `checklists/vibespec-check.md`,
+centered on software development; the design leaves room to add checklists for
+other disciplines without creating new skills.
 
 **Install in your Hermes profile (local):**
 
@@ -138,16 +154,26 @@ skill never drifts when you update the standard.
 6. **Human governance** of architectural decisions
 7. **Continuous improvement** of the process itself
 
+These seven principles are deliberately discipline-agnostic: they mention no
+code, text, or concrete artifact. What is specific to each field are the **gate
+checklists** that implement them (today, the software development one).
+
 [View full development →](standard/vibespec-lite.md#2-core-principles)
 
 ---
 
-## 🧑‍🚀 The New Role of the Programmer
+## 🧑‍🚀 The New Role of the Professional
 
-The developer is no longer a code typist: they are the **context architect**,
-the **security and stability auditor**, the **quality curator**, and the
-**final decision-maker**. The AI proposes, but the responsibility—technical,
-legal, and ethical—remains human.
+Whoever directs the agent is no longer a mere task executor: they are the
+**context architect**, the **security and stability auditor**, the **quality
+curator**, and the **final decision-maker**. The AI proposes, but the
+responsibility — technical, legal, and ethical — remains human.
+
+In software development this translates to the programmer ceasing to be a code
+typist and becoming that architect/auditor; in other disciplines the same role
+shift applies to the editor who directs an agent's writing, the analyst who
+audits an AI-generated data pipeline, or any professional supervising an
+agentic workflow.
 
 ---
 
@@ -155,9 +181,13 @@ legal, and ethical—remains human.
 
 | Level | Active Checklist | Expected Compliance |
 | ----- | ---------------- | ------------------- |
-| **Lite** | C1‑C6 | ≥ 90% of PRs |
-| **Structured** | Lite + Planning + Functionality | ≥ 85% of PRs |
-| **Pro** | All phases (including deployment) | ≥ 80% of PRs |
+| **Lite** | C1‑C6 | ≥ 90% of deliverables |
+| **Structured** | Lite + Planning + Functionality | ≥ 85% of deliverables |
+| **Pro** | All phases (including deployment) | ≥ 80% of deliverables |
+
+> The unit of measure ("deliverable") replaces the original "PR" here so as not
+> to assume the output is always code; in software development a deliverable is,
+> in practice, still a PR.
 
 [Progressive adoption guide →](governance/adoption.md)
 
@@ -165,12 +195,14 @@ legal, and ethical—remains human.
 
 ## 🤝 Contributing
 
-VibeSpec is a living standard. If you find an area for improvement,
-a new risk to cover, or want to share a useful template:
+VibeSpec is a living standard. If you find an area for improvement, a new risk
+to cover, want to share a useful template, or want to propose a checklist for a
+discipline other than software:
 
 1. Open an *issue* describing your proposal.
 2. Comment and discuss for two weeks (minor changes) or one month (major changes).
 3. If consensus is reached, it will be integrated in the next revision.
+
 Consult [`governance/evolution.md`](governance/evolution.md) for the
 complete process.
 
@@ -189,7 +221,8 @@ The **VibeSpec™** trademark has a usage policy in [`TRADEMARK.md`](TRADEMARK.m
 ## 💖 Support and Donations
 
 VibeSpec is a free and open standard, created to solve a real problem:
-bringing order to the chaos of AI-assisted programming.
+bringing order to the chaos of AI-assisted production.
+
 If this standard saves you hours of review, helps you deploy with confidence,
 or gives you a framework to train your team, **consider buying us a coffee**
 via the link below:

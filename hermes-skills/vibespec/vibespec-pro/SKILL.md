@@ -4,7 +4,10 @@ description: Enforce VibeSpec Pro phase checklists on AI code.
 version: 1.0.0
 author: Franklin (FrkL81), Hermes Agent
 license: CC-BY-4.0
-platforms: [linux, macos, windows]
+platforms:
+  - linux
+  - macos
+  - windows
 metadata:
   hermes:
     tags: [vibespec, code-review, spec-driven, ai-agents, english]
@@ -23,11 +26,13 @@ for the detected phase instead of improvising.
 - The user works in an enterprise, mission-critical, or multi-repo environment.
 - A task produces artifacts in any phase of the Human↔AI cycle.
 - Don't use for: Lite projects without Pro requirements, or when a documented
-  deviation overrides a phase.
+  deviation (see `governance/deviations.md`) overrides a specific phase.
 
 ## Prerequisites
-- `AGENTS.md` / `.cursor/rules` with style and restrictions (P3).
-- Project constitution (`CONSTITUTION.md` or equivalent) for the P3 alignment test.
+- `AGENTS.md` / `.cursor/rules` with style and restrictions (the "context as an
+  asset" principle).
+- Project constitution (`CONSTITUTION.md` or equivalent) for the P3 alignment
+  test in the Planning table ("Alignment with constitution").
 - Read access to `checklists/vibespec-check.md` (source for all phases).
 
 ## How to Run

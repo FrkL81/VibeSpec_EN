@@ -4,7 +4,10 @@ description: Enforce VibeSpec Lite C1-C6 review gate on AI code.
 version: 1.0.0
 author: Franklin (FrkL81), Hermes Agent
 license: CC-BY-4.0
-platforms: [linux, macos, windows]
+platforms:
+  - linux
+  - macos
+  - windows
 metadata:
   hermes:
     tags: [vibespec, code-review, spec-driven, ai-agents, english]
@@ -23,12 +26,14 @@ those over improvising.
 ## When to Use
 - The user is generating, modifying, or reviewing code with AI assistance.
 - A task ends with proposed code that could be committed or pasted into a repo.
-- Don't use for: pure prose/docs tasks with no code artifact, or when the user
-  has loaded a VibeSpec Pro deviation skill that overrides these gates.
+- Don't use for: pure prose/docs tasks with no code artifact, or when a
+  documented deviation (see `governance/deviations.md`) overrides these gates
+  for the specific case.
 
 ## Prerequisites
 - Project context file present: `AGENTS.md` (or `.cursor/rules`) carrying style
-  and restrictions — VibeSpec P3. If absent, suggest creating one before coding.
+  and restrictions — the "context as an asset" principle of VibeSpec. If absent,
+  suggest creating one before coding.
 - Read access to `checklists/vibespec-check.md` for the authoritative C1-C6 text.
 
 ## How to Run
@@ -37,9 +42,10 @@ the discipline the agent follows on every code task. Pull the live checklist wit
 `read_file(path="checklists/vibespec-check.md")` rather than quoting from memory.
 
 ## Procedure
-1. Before generating: confirm the intent is explicit (P1) — result expected,
-   constraints, relevant context stated. Completion: the request names an
-   acceptance criterion, not just "fix it".
+1. Before generating: confirm the intent is explicit (the "explicit intent
+   before execution" principle) — result expected, constraints, relevant context
+   stated. Completion: the request names an acceptance criterion, not just
+   "fix it".
 2. After producing code: if the environment allows, compile/run tests or
    execute the snippet to validate (C2). Completion: code ran, or the agent
    states it could not and why.

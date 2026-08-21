@@ -44,7 +44,7 @@ By teaching the AI the approved deviations, you maintain architectural control w
 
 Besides the system prompts in this folder, there is a version as a
 [Hermes Skill](https://github.com/NousResearch/hermes-agent) in
-[`../hermes-skills/software-development/`](../hermes-skills/software-development/):
+[`../hermes-skills/vibespec/`](../hermes-skills/vibespec/):
 [`vibespec-lite`](../hermes-skills/vibespec/vibespec-lite/SKILL.md)
 (Lite level, C1‑C6 gate) and
 [`vibespec-pro`](../hermes-skills/vibespec/vibespec-pro/SKILL.md)
