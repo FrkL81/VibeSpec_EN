@@ -60,11 +60,13 @@ vibespec\
 │   ├── vibespec-lite.md
 │   └── vibespec-pro.md
 ├── hermes-skills\
-│   └── software-development\
+│   └── vibespec\
+│       ├── README.md
 │       ├── vibespec-lite\
 │       │   └── SKILL.md
-│       └── vibespec-pro\
-│           └── SKILL.md
+│       ├── vibespec-pro\
+│       │   └── SKILL.md
+│       └── checklists\
 ├── standard\
 │   ├── glossary.md
 │   ├── prompt-templates.md
@@ -98,22 +100,25 @@ vibespec\
 ## 🤖 Skills for Hermes Agent
 
 In addition to the system prompts for other IDEs, VibeSpec ships native
-[Hermes Agent](https://github.com/NousResearch/hermes-agent) Skills in
-[`hermes-skills/software-development/`](hermes-skills/software-development/):
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) in
+[`hermes-skills/vibespec/`](hermes-skills/vibespec/):
 
 | Skill | Level | What it does |
 | ----- | ----- | ------------ |
-| [`vibespec-lite`](hermes-skills/software-development/vibespec-lite/SKILL.md) | Lite | Applies the C1‑C6 gate and requires human verification before commit. |
-| [`vibespec-pro`](hermes-skills/software-development/vibespec-pro/SKILL.md) | Pro | Applies phase verification (P/R/F/D/DP) by reading the master checklist. |
+| [`vibespec-lite`](hermes-skills/vibespec/vibespec-lite/SKILL.md) | Lite | Applies the C1‑C6 gate and requires human verification before commit. |
+| [`vibespec-pro`](hermes-skills/vibespec/vibespec-pro/SKILL.md) | Pro | Applies phase verification (P/R/F/D/DP) by reading the master checklist. |
+
+See [`hermes-skills/vibespec/README.md`](hermes-skills/vibespec/README.md) for
+the design (one skill parameterized by discipline, not one per field).
 
 **Install in your Hermes profile (local):**
 
 ```bash
 # Copy the skill folder into your profile
-cp -r hermes-skills/software-development/vibespec-lite \
-     ~/.hermes/profiles/<your-profile>/skills/software-development/
-cp -r hermes-skills/software-development/vibespec-pro \
-     ~/.hermes/profiles/<your-profile>/skills/software-development/
+cp -r hermes-skills/vibespec/vibespec-lite \
+     ~/.hermes/profiles/<your-profile>/skills/vibespec/
+cp -r hermes-skills/vibespec/vibespec-pro \
+     ~/.hermes/profiles/<your-profile>/skills/vibespec/
 ```
 
 Or, from a Hermes session, ask it to load the skill with
